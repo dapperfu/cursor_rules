@@ -27,9 +27,9 @@ SHALL follow these best practices for StrictDoc requirements management:
 
 ## Traceability
 
-- SHALL link requirements to code implementation using requirement IDs in comments
+- SHALL link requirements to code implementation using the latest requirement ID in comments (see `requirements-strictdoc/immutable-ids.mdc`)
 - SHALL maintain parent-child relationships between documents
-- SHALL document requirement changes and version history
+- SHALL record a requirement edit as the next numbered requirement linked to the previous one (see `requirements-strictdoc/immutable-ids.mdc`)
 - SHALL establish bidirectional traceability between requirements and tests
 - SHALL link design documents to corresponding requirements
 
@@ -51,8 +51,8 @@ SHALL follow these best practices for StrictDoc requirements management:
 
 ## Integration with Development
 
-- SHALL reference requirement IDs in code comments
-- SHALL update requirements when implementing features
+- SHALL reference the latest requirement ID in code comments (see `requirements-strictdoc/immutable-ids.mdc`)
+- SHALL add the next numbered requirement when a numbered requirement must change (see `requirements-strictdoc/immutable-ids.mdc`)
 - SHALL link test cases to specific requirements
 - SHALL maintain requirements during refactoring
 - SHALL name each requirement a commit specifies, implements, or verifies in that commit message (see `requirements-strictdoc/commit-requirement-ids.mdc` and `git/commit-requirement-ids.mdc`)

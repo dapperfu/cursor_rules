@@ -40,11 +40,11 @@ Each line SHALL be `- <role> <UID>: <one-line statement>`.
 
 Roles:
 
-- `Specifies` — this commit adds or changes that requirement in an `.sdoc` file
+- `Specifies` — this commit adds a numbered requirement. A numbered requirement is immutable; an edit is the next UID linked to the previous one (`requirements-strictdoc/immutable-ids.mdc`)
 - `Implements` — this commit's code is what satisfies that requirement
 - `Verifies` — this commit's test is what checks that requirement
 
-The UID SHALL be the requirement `UID` as written in the `.sdoc` file (for example `SSS012`). SHALL NOT invent a UID. When strictdoc-mcp is available, SHALL use the HRID it returns (`strictdoc/mcp-integration.mdc`).
+The UID SHALL be the requirement `UID` as written in the `.sdoc` file (for example `SSS012`). SHALL NOT invent a UID. When strictdoc-mcp is available, SHALL use the HRID it returns (`strictdoc/mcp-integration.mdc`). Code comments and this section SHALL cite the latest requirement in a succession chain (`requirements-strictdoc/immutable-ids.mdc`).
 
 The statement SHALL be that requirement's `STATEMENT`, shortened to one line without changing its meaning.
 

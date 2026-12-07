@@ -36,7 +36,7 @@ Make targets SHALL follow the pattern: `make strictdoc-<operation>`
 
 When adding requirements, SHALL follow this process:
 
-1. Create or edit `.sdoc` files in the appropriate directory
+1. Create or extend `.sdoc` files in the appropriate directory. A numbered requirement is immutable (see `requirements-strictdoc/immutable-ids.mdc`)
 2. Use `make strictdoc-validate` to check document validity
 3. Use `make strictdoc-generate` to generate HTML output
 4. Commit both source `.sdoc` files and generated HTML files
@@ -44,7 +44,7 @@ When adding requirements, SHALL follow this process:
 ## Linking Requirements
 
 - SHALL use StrictDoc's requirement linking syntax
-- SHALL reference requirements by ID in code comments
+- SHALL reference the latest requirement ID in code comments (see `requirements-strictdoc/immutable-ids.mdc`)
 - SHALL name those same requirement IDs in the commit message (see `requirements-strictdoc/commit-requirement-ids.mdc` and `git/commit-requirement-ids.mdc`)
 - SHALL maintain traceability between documents
 - SHALL link test descriptions to specific requirements

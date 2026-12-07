@@ -284,7 +284,8 @@ Rules are organized into category folders, with each rule file containing a sing
 │   ├── pre-commit-generation.mdc  # Pre-commit HTML generation
 │   ├── html-output.mdc            # HTML output directory structure
 │   ├── practices.mdc              # StrictDoc best practices
-│   └── commit-requirement-ids.mdc # Requirement IDs in commit messages (pair of git/)
+│   ├── commit-requirement-ids.mdc # Requirement IDs in commit messages (pair of git/)
+│   └── immutable-ids.mdc          # Numbered requirements stay unchanged
 ├── regulations/
 │   ├── iec61508.mdc               # IEC 61508 functional safety (SIL 1-4)
 │   ├── ieee1547-2018.mdc          # IEEE 1547-2018 DER interconnection

@@ -59,3 +59,5 @@ Requirement IDs SHALL follow MIL-STD-498 conventions:
 - Interface Requirements: `IRS001`, `IRS002`, etc.
 - Test Plans: `TP001`, `TP002`, etc.
 - Test Descriptions: `TD001`, `TD002`, etc.
+
+Once a requirement number is assigned, that requirement SHALL stay unchanged. An edit SHALL allocate the next number in that series and link back to the previous requirement. See `requirements-strictdoc/immutable-ids.mdc`.
