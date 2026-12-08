@@ -1,17 +1,18 @@
 ---
-description: StrictDoc requirements completed by a commit are named in that commit message
-globs: ["requirements/**/*.sdoc", "**/*.sdoc"]
-alwaysApply: false
+description: StrictDoc pairing for commit requirement hyperlinks
+globs: []
+alwaysApply: true
 ---
 
-# StrictDoc Requirements in Commit Messages
+# StrictDoc Requirement Links in Commit Messages
 
 ## Requirement
 
-Once StrictDoc requirements are laid down, linkability in the source SHALL stay, and the commit message SHALL name the same requirements.
+Once a project contains StrictDoc requirements (any `.sdoc` file), every git commit message SHALL identify the requirements that commit specifies, implements, or verifies using `Requirement:` hyperlinks per `git/commit-format.mdc`.
 
-Code and tests SHALL keep the requirement UID in a comment:
+This rule pairs with `git/commit-requirement-ids.mdc`. A change to either rule SHALL be reflected in the other.
 
+<<<<<<< HEAD
 ```c
 /* Implements: SSS012 */
 ```
@@ -62,3 +63,6 @@ Before any `.sdoc` requirement exists, omit the section.
 ## Check
 
 `git log --grep=SSS012` SHALL show the commits that completed SSS012, and each of those messages SHALL include the one-line statement.
+=======
+Requirements document changes SHALL be committed separately before implementation commits.
+>>>>>>> 2144700 (Use one-sentence commits with requirement permalinks.)
