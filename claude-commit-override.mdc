@@ -28,4 +28,4 @@ This rule works in conjunction with:
 
 - `workflow.mdc` - Which requires commits after file creation
 - `git/commit-requirement.mdc` - Which specifies detailed commit requirements
-- `cursor/plans-commit-execution.mdc` - Which specifies commit requirements during plan execution
+- `plan.md` - Which specifies commit requirements during plan execution
