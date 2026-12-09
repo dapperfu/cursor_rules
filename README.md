@@ -175,6 +175,7 @@ Not all rules are relevant to every project. Here's guidance on which rule categ
 - `safety/` - Safety rules (no sudo, no home directory deletion, command-line safety)
 - `git/` - Git workflow and commit formatting rules
 - `workflow.mdc` - General development workflow
+- `packaging.mdc` - Debian `.deb` artifact filenames with Git provenance. Always loaded; enforced only when a project builds, publishes, or releases `.deb` packages
 
 **Python Projects:**
 - `python/` - Python-specific rules (venv, typing, documentation, etc.)
@@ -293,6 +294,7 @@ Rules are organized into category folders, with each rule file containing a sing
 │   ├── iso26262.mdc               # ISO 26262 road vehicle functional safety (ASIL A-D)
 │   ├── comment-tracability.mdc    # ISO 26262 source-code comments (on request)
 │   └── ul9540.mdc                 # UL 9540 energy storage systems
+├── packaging.mdc                   # Debian .deb filenames (enforced only for .deb targets)
 └── workflow.mdc                    # General workflow
 ```
 
