@@ -1,14 +1,24 @@
 ---
-description: Git commit message format with ISO-26262 attribution
+description: Certification git commit message. Use instead of the three-sentence body in git/commit-format.mdc when the project is aiming for certification (the user says so, or a safety plan, DIA, certification plan, or regulation such as ISO 26262, IEC 61508, UL 9540, or IEEE 1547 applies). The trailer matches git/commit-format.mdc.
 globs: []
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Git Commit Message Format
 
 ## Requirement
 
-All git commit messages SHALL follow this format:
+When the project is aiming for certification, every git commit message SHALL use this format instead of the three-sentence body in `git/commit-format.mdc`. The trailer under the tilde line SHALL be identical to the trailer in `git/commit-format.mdc`. A change to this trailer SHALL be copied into that file.
+
+A project is aiming for certification when the user says so, or when a safety plan, Development Interface Agreement, certification plan, or applicable regulation is in play. Applicable regulations include ISO 26262, IEC 61508, UL 9540, IEEE 1547, and any other certification standard the project is pursuing.
+
+The boilerplate below SHALL stay as written, from the subsystem line through the Implements, Verifies, and Affects block. On a certification project that is not ISO 26262, fields that do not apply SHALL be `N/A`. SHALL NOT rewrite the boilerplate to name another standard.
+
+When the project contains a `reqs/` directory, the line immediately above the tilde line SHALL be `Requirements:` followed by the requirement IDs this commit specifies, implements, or verifies, using the same rules as `git/commit-format.mdc`. The boilerplate `Requirements:` block stays. When the project has no `reqs/` directory, omit that line.
+
+Every field SHALL be filled before the commit. A blank or inapplicable field SHALL be `N/A`, or the enumerated value that field already offers, such as `UNASSESSED`. SHALL NOT leave a `{{...}}` placeholder in the committed message.
+
+All certification git commit messages SHALL follow this format:
 
 ```
 {{subsystem}}: {{concise_description_of_change}}
@@ -129,7 +139,8 @@ Requirements:
 - Verifies {{requirement_id}}: {{verbatim_requirement_text}}
 - Affects {{requirement_id}}: {{verbatim_requirement_text}}
 
------
+Requirements: <req id>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Prompt: {{prompt}}
 Context: {{brief_description_of_what_this_code_does}}
 Justification: {{justification_of_changes}}
@@ -140,4 +151,4 @@ Technical details:
 - Code style: {{language_specific_style_guide}}
 - Dependencies: {{key_dependencies}}
 - Tokens: {{estimated_tokens_used_for_changes}}
-````
+```

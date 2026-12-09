@@ -96,5 +96,5 @@ The failure behavior in this example is illustrative and would require an approv
 
 - `regulations/iso26262.mdc`: ISO 26262 software development; shorter `/* Implements: ... */` comments apply until this format is requested
 - `git/commit-atomicity.mdc`: commit the comment with the implementation it describes
-- `git/commit-requirement-ids.mdc`: requirement IDs in the commit message match the IDs in the comment
+- `git/commit-format.mdc`: requirement IDs on the `Requirements:` line match the IDs in the comment when the project has `reqs/`. Certification commits use the same line in `git/commit-format-iso26262.mdc`
 - `git/commit-format.mdc`: AI provenance stays in the commit message

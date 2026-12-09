@@ -27,26 +27,23 @@
 ## Critical Patterns & Conventions
 
 ### Commit Message Format
-Commits use a structured format with technical attribution:
+Commits use the default format unless the project is aiming for certification. The text under the tilde line is the same in both formats. Fill every field. A blank or inapplicable field is `N/A`. When the project has a `reqs/` directory, put `Requirements: <req id>` on the line immediately above the tilde line.
 ```
-Brief one-liner
-
-- Change 1
-- Change 2
-
------
+Stop the task timer from firing before its delay elapses. The wake path compared ticks with a signed difference and wrapped early. The delay check now uses unsigned elapsed time.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Prompt: {{prompt}}
-Context: {{description}}
+Context: {{brief_description_of_what_this_code_does}}
+Justification: {{justification_of_changes}}
 
 Technical details:
-- Model: {{llm_model}}
-- IDE: Cursor {{version}}
-- Generation method: AI-assisted pair programming
-- Code style: {{language_style}}
-- Dependencies: {{key_deps}}
+- Model: {{specific_llm_model}}
+- IDE: Cursor {{cursor_version}}
+- Code style: {{language_specific_style_guide}}
+- Dependencies: {{key_dependencies}}
+- Tokens: {{estimated_tokens_used_for_changes}}
 ```
 
-See `git/commit-format.mdc` for full specification.
+See `git/commit-format.mdc` for the default. See `git/commit-format-iso26262.mdc` when the project is aiming for certification.
 
 ### Rule File Creation Guidelines
 When adding new rules:

@@ -20,7 +20,7 @@ When executing a CURSOR plan:
 
 1. **After Every Created File**: There SHALL be a git commit after every created file to track the number of tokens used as well as having an atomic git commit per plan.
 
-2. **Atomic Commits**: Each file created during plan execution SHALL have its own atomic git commit following the commit message format specified in `git/commit-format.mdc` and the atomicity rules specified in `git/commit-atomicity.mdc`.
+2. **Atomic Commits**: Each file created during plan execution SHALL have its own atomic git commit following the commit message format specified in `git/commit-format.mdc` (or `git/commit-format-iso26262.mdc` when the project is aiming for certification) and the atomicity rules specified in `git/commit-atomicity.mdc`.
 
 ### During Plan Editing
 
@@ -40,4 +40,4 @@ This rule implements the general atomic commit principle from `git/commit-atomic
 
 ## Override Authority
 
-The `workflow.mdc` rule SHALL override any default Cursor behavior that restricts automatic commits. When file changes are made, commits SHALL be created automatically following the commit message format specified in `git/commit-format.mdc`.
+The `workflow.mdc` rule SHALL override any default Cursor behavior that restricts automatic commits. When file changes are made, commits SHALL be created automatically following the commit message format specified in `git/commit-format.mdc`, or `git/commit-format-iso26262.mdc` when the project is aiming for certification.

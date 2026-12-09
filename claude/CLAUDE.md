@@ -159,45 +159,24 @@ Single-file commits keep history granular, rollbacks local, reviews focused, and
 
 ## Commit message format
 
-All git commit messages SHALL follow this format:
+Every git commit message SHALL use the default format unless the project is aiming for certification. A certification project SHALL use the certification format for the text above the tilde line. The trailer under that line SHALL be identical in both formats.
 
-1. First line: brief one-liner summary
-2. Blank line
-3. List of changes, each prefixed with `- `
-4. Blank line
-5. When the project contains StrictDoc requirements, a `Requirements:` section. Omit this step when the project has no `.sdoc` requirements.
-6. Blank line, only when step 5 is present
-7. Separator line of exactly five dashes: `-----`
-8. Technical attribution section
+A project is aiming for certification when the user says so, or when a safety plan, Development Interface Agreement, certification plan, or applicable regulation is in play. Applicable regulations include ISO 26262, IEC 61508, UL 9540, IEEE 1547, and any other certification standard the project is pursuing.
 
-Pass the message as one multi-line value so the blank lines and the `-----` separator are preserved. `git commit -F -` with a heredoc is the form that keeps that layout:
+The certification boilerplate SHALL stay as written. On a certification project that is not ISO 26262, fields that do not apply SHALL be `N/A`. SHALL NOT rewrite that boilerplate to name another standard.
 
-```bash
-git commit -F - <<'EOF'
-Open the contactor on DC overvoltage
+These formats are `git/commit-format.mdc` and `git/commit-format-iso26262.mdc`. A change to the trailer SHALL be copied into both files.
 
-- Trip the contactor when bus voltage exceeds the threshold
+### Default
 
------
-Prompt: Trip the contactor when DC bus voltage exceeds the threshold
-Context: Contactor trip on DC overvoltage
-Justification: Bus voltage above the trip threshold must open the contactor
+The text above the tilde line SHALL be at most three sentences, in plain engineering terms, stating what this atomic commit did. SHALL NOT use a bullet list, a changelog, or a second prose section.
 
-Technical details:
-- Model: Claude Sonnet 4
-- IDE: Cursor 1.0.0
-- Generation method: AI-assisted pair programming
-- Code style: project style
-- Dependencies: none
-- Tokens: 1200
-EOF
-```
-
-The summary, change list, and attribution values above are examples. Replace them with the values for the commit being made. Add the `Requirements:` section, and the blank line before `-----`, when the project has `.sdoc` requirements.
-
-### Technical attribution
+When the project contains a `reqs/` directory, the line immediately above the tilde line SHALL be `Requirements:` followed by the requirement IDs this commit specifies, implements, or verifies. Separate IDs with commas. IDs only. SHALL NOT list a requirement this commit does not specify, implement, or verify. When `reqs/` exists and this commit completes none, that line SHALL be `Requirements: N/A`. When the project has no `reqs/` directory, omit the line.
 
 ```
+Stop the task timer from firing before its delay elapses. The wake path compared ticks with a signed difference and wrapped early. The delay check now uses unsigned elapsed time.
+Requirements: LLR-SCHED-004
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Prompt: {{prompt}}
 Context: {{brief_description_of_what_this_code_does}}
 Justification: {{justification_of_changes}}
@@ -205,89 +184,166 @@ Justification: {{justification_of_changes}}
 Technical details:
 - Model: {{specific_llm_model}}
 - IDE: Cursor {{cursor_version}}
-- Generation method: AI-assisted pair programming
 - Code style: {{language_specific_style_guide}}
 - Dependencies: {{key_dependencies}}
 - Tokens: {{estimated_tokens_used_for_changes}}
 ```
 
-Replace every `{{...}}` placeholder before committing. SHALL NOT leave a placeholder in the message.
+The `Requirements:` line in the example is present because that project has `reqs/`. Omit it when `reqs/` is absent.
+
+### Certification
+
+Use this message when the project is aiming for certification. It replaces the three sentences. It does not replace the trailer. The `Requirements: <req id>` line immediately above the tilde line follows the same rule as the default format. The boilerplate `Requirements:` block stays. Omit `Requirements: <req id>` when the project has no `reqs/` directory.
+
+```
+{{subsystem}}: {{concise_description_of_change}}
+
+ISO 26262 Functional Safety Traceability:
+- Standard: ISO 26262:2018
+- Applicable clauses: {{applicable_parts_and_clauses}}
+- ASIL: {{QM|A|B|C|D|UNDETERMINED|N/A}}
+- Safety relevance: {{safety_related|non_safety_related|undetermined}}
+- Safety goals: {{affected_safety_goal_ids}}
+- Safety mechanisms: {{affected_safety_mechanisms}}
+- Lifecycle phase: {{applicable_safety_lifecycle_phase}}
+- Safety plan reference: {{safety_plan_reference}}
+
+Change Management:
+- Change ID: {{change_request_or_issue_id}}
+- Change type: {{feature|defect|refactor|verification|documentation}}
+- Change impact: {{description_of_change_impact}}
+- Root cause: {{root_cause_if_applicable}}
+- Affected components: {{affected_components}}
+- Affected interfaces: {{affected_interfaces}}
+- Affected work products: {{affected_work_products}}
+- Backward compatibility: {{compatibility_assessment}}
+- Regression risk: {{risk_assessment}}
+
+Safety Impact Analysis:
+- Hazard analysis reference: {{hara_reference}}
+- Failure mode analysis: {{fmea_reference}}
+- Fault tree analysis: {{fta_reference}}
+- Dependent failure analysis: {{dfa_reference}}
+- Safe state impact: {{safe_state_impact}}
+- FTTI impact: {{fault_tolerant_time_interval_impact}}
+- Timing impact: {{timing_and_wcet_impact}}
+- Memory impact: {{stack_heap_and_static_memory_impact}}
+- Freedom from interference: {{interference_assessment}}
+- Diagnostic coverage impact: {{diagnostic_coverage_impact}}
+- Residual risk: {{remaining_risk}}
+- New safety concerns: {{identified_safety_concerns}}
+
+Design Traceability:
+- Functional safety concept: {{fsc_reference}}
+- Technical safety concept: {{tsc_reference}}
+- System architecture: {{system_architecture_reference}}
+- Software architecture: {{software_architecture_reference}}
+- Software detailed design: {{detailed_design_reference}}
+- Hardware-software interface: {{hsi_reference}}
+- Implementation: {{affected_files_functions_and_symbols}}
+- Design assumptions: {{design_assumptions}}
+- Design constraints: {{design_constraints}}
+
+Reference Material:
+- Document: {{document_part_number_or_filename}}
+- Revision: {{document_revision}}
+- Publication date: {{document_publication_date}}
+- Section: {{section_number}}
+- Pages: {{page_numbers}}
+- Tables: {{applicable_table_numbers}}
+- Figures: {{applicable_figure_numbers}}
+- Errata: {{applicable_errata_references}}
+
+Verification and Validation:
+- Verification method: {{analysis|inspection|test|review}}
+- Verification status: {{PASS|FAIL|PARTIAL|NOT_RUN|BLOCKED}}
+- Test cases: {{test_case_ids}}
+- Test environment: {{test_environment}}
+- Test configuration: {{test_configuration}}
+- Test commands: {{executed_test_commands}}
+- Test results: {{actual_test_results}}
+- Requirements coverage: {{requirements_coverage}}
+- Statement coverage: {{statement_coverage}}
+- Branch coverage: {{branch_coverage}}
+- MC/DC coverage: {{mcdc_coverage}}
+- Static analysis: {{static_analysis_results}}
+- Dynamic analysis: {{dynamic_analysis_results}}
+- Fault injection: {{fault_injection_results}}
+- Boundary testing: {{boundary_test_results}}
+- Regression testing: {{regression_test_results}}
+- MIL testing: {{mil_test_results}}
+- SIL testing: {{sil_test_results}}
+- PIL testing: {{pil_test_results}}
+- HIL testing: {{hil_test_results}}
+- Target hardware testing: {{hardware_test_results}}
+- Verification evidence: {{evidence_paths_or_artifact_ids}}
+- Outstanding verification: {{outstanding_verification}}
+
+Configuration Management:
+- Baseline: {{parent_commit_sha}}
+- Configuration items: {{modified_configuration_items}}
+- Target architecture: {{target_architecture}}
+- Target hardware: {{target_hardware_and_revision}}
+- Compiler: {{compiler_name_and_version}}
+- Compiler flags: {{relevant_compiler_flags}}
+- Build configuration: {{build_configuration}}
+- Dependency revisions: {{dependency_versions_or_commit_shas}}
+- Generated artifacts: {{generated_artifacts}}
+- Reproducibility: {{reproduction_instructions}}
+
+Tool Confidence:
+- Tool qualification reference: {{qualification_reference}}
+- Tool impact: {{TI1|TI2|UNASSESSED|N/A}}
+- Tool error detection: {{TD1|TD2|TD3|UNASSESSED|N/A}}
+- Tool confidence level: {{TCL1|TCL2|TCL3|UNASSESSED|N/A}}
+- Tool qualification status: {{qualification_status}}
+- Tool error mitigation: {{independent_verification_methods}}
+
+Confirmation and Review:
+- Author: {{author}}
+- Reviewer: {{reviewer}}
+- Independent reviewer: {{independent_reviewer}}
+- Review status: {{APPROVED|PENDING|REJECTED|N/A}}
+- Review evidence: {{review_evidence_reference}}
+- Deviations: {{documented_deviations}}
+- Open issues: {{remaining_open_issues}}
+- Safety approval: {{approval_status}}
+
+Requirements:
+- Implements {{requirement_id}}: {{verbatim_requirement_text}}
+- Verifies {{requirement_id}}: {{verbatim_requirement_text}}
+- Affects {{requirement_id}}: {{verbatim_requirement_text}}
+
+Requirements: <req id>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Prompt: {{prompt}}
+Context: {{brief_description_of_what_this_code_does}}
+Justification: {{justification_of_changes}}
+
+Technical details:
+- Model: {{specific_llm_model}}
+- IDE: Cursor {{cursor_version}}
+- Code style: {{language_specific_style_guide}}
+- Dependencies: {{key_dependencies}}
+- Tokens: {{estimated_tokens_used_for_changes}}
+```
+
+### Filled fields
+
+Every field SHALL be filled before the commit. A blank or inapplicable field SHALL be `N/A`. Use `UNKNOWN` or `UNASSESSED` when that is the correct value, including an enumerated value the certification field already offers, such as `UNASSESSED`. SHALL NOT leave a `{{...}}` placeholder in the committed message.
+
+Pass the message as one multi-line value so the tilde line is preserved. `git commit -F -` with a heredoc is the form that keeps that layout.
 
 - **Prompt:** the user prompt that produced the change
-- **Context:** a brief description of what this code does
+- **Context:** what this code does
 - **Justification:** why the change was made
 - **Model:** the actual model name, the same name used in `user.name`
-- **IDE:** `Cursor` plus the Cursor version when known
+- **IDE:** `Cursor` plus the Cursor version when known. The version SHALL be `N/A` when it is not known
 - **Code style:** the language-specific style guide in use
 - **Dependencies:** the key dependencies touched or required
 - **Tokens:** an integer estimate of tokens used for the changes
 
-Prompt, context, justification, model, IDE, generation method, code style, dependencies, and token estimate SHALL remain even when a `Requirements:` section is added.
-
-## StrictDoc requirement IDs
-
-Once a project contains StrictDoc requirements (any `.sdoc` file), every git commit message SHALL name the requirements that commit completes.
-
-Before any StrictDoc requirement exists, omit the `Requirements:` section.
-
-Requirement IDs in the code SHALL remain, in a comment such as `/* Implements: SSS012 */` or `/* Verifies: SSS012 */`. The comment and the commit section are both required.
-
-Place the section after the change list and before the `-----` separator:
-
-```
-Requirements:
-- Implements SSS012: The software shall open the contactor within 100 ms when DC bus voltage exceeds the trip threshold.
-```
-
-Each requirement line SHALL be `- <role> <UID>: <one-line statement>`.
-
-Roles:
-
-- `Specifies` — this commit adds a numbered requirement. A numbered requirement is immutable; an edit is the next UID linked to the previous one (`requirements-strictdoc/immutable-ids.mdc`)
-- `Implements` — this commit's code is what satisfies that requirement
-- `Verifies` — this commit's test is what checks that requirement
-
-The UID SHALL be copied from the requirement (`UID`, or the project's requirement ID such as `SSS012`). SHALL NOT invent a UID. Code comments and this section SHALL cite the latest requirement in a succession chain (`requirements-strictdoc/immutable-ids.mdc`).
-
-The statement SHALL be that requirement's `STATEMENT`, shortened to one line without changing its meaning. A reader of `git log` SHALL see which requirement was completed without opening the diff or the `.sdoc` file.
-
-A commit that specifies, implements, and verifies none of the requirements SHALL use exactly:
-
-```
-Requirements:
-- None
-```
-
-List every requirement the commit actually completes, one per line. SHALL NOT list a requirement the commit does not specify, implement, or verify.
-
-When one atomic commit both updates a requirement and lands its code (Exception 2), list each role on its own line.
-
-`git log --grep=SSS012` finds those commits.
-
-### Example
-
-```
-Open the contactor on DC overvoltage
-
-- Trip the contactor when bus voltage exceeds the threshold
-- Record the SSS012 link on the trip function
-
-Requirements:
-- Implements SSS012: The software shall open the contactor within 100 ms when DC bus voltage exceeds the trip threshold.
-
------
-Prompt: {{prompt}}
-Context: {{brief_description_of_what_this_code_does}}
-Justification: {{justification_of_changes}}
-
-Technical details:
-- Model: {{specific_llm_model}}
-- IDE: Cursor {{cursor_version}}
-- Generation method: AI-assisted pair programming
-- Code style: {{language_specific_style_guide}}
-- Dependencies: {{key_dependencies}}
-- Tokens: {{estimated_tokens_used_for_changes}}
-```
+Code comments such as `/* Implements: SSS013 */` stay required by `requirements-strictdoc/practices.mdc`, `requirements-strictdoc/immutable-ids.mdc`, and `regulations/comment-tracability.mdc`.
 
 ## Push
 

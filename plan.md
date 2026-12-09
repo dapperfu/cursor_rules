@@ -69,5 +69,5 @@ While a plan is being executed:
 
 1. There SHALL be a commit after every created file, so token use is tracked per file.
 2. There SHALL be a commit after each prompt that changes files, with that prompt in the technical attribution section.
-3. Commit messages SHALL follow `git/commit-format.mdc`.
+3. Commit messages SHALL follow `git/commit-format.mdc`, or `git/commit-format-iso26262.mdc` when the project is aiming for certification.
 4. Commits SHALL be atomic as defined in `git/commit-atomicity.mdc`.

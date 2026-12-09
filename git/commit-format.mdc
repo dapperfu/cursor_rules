@@ -1,5 +1,5 @@
 ---
-description: Git commit message format — one sentence plus requirement permalinks
+description: Default git commit message. Up to three sentences plus the shared attribution trailer. Every project uses this unless git/commit-format-iso26262.mdc applies.
 globs: []
 alwaysApply: true
 ---
@@ -8,38 +8,43 @@ alwaysApply: true
 
 ## Requirement
 
-All git commit messages SHALL follow this format:
+Every git commit message SHALL use this format unless the project is aiming for certification. A certification project SHALL use `git/commit-format-iso26262.mdc` for the text above the tilde line. The trailer under that line SHALL stay the trailer in this rule.
 
-1. Exactly one explanatory sentence written at or below an eighth-grade reading level.
-2. Blank line.
-3. One or more `Requirement:` lines with direct hyperlinks, or exactly `Requirement: None` for allowed administrative commits.
+The text above the tilde line SHALL be at most three sentences, in plain engineering terms, stating what this atomic commit did. SHALL NOT use a bullet list, a changelog, or a second prose section.
 
-```
-Prevent tasks from waking before their delay ends.
-
-Requirement: https://github.com/dapperfu/OxideRTOS/blob/<full-commit-sha>/reqs/srs/cap_tasks.sdoc#L120-L138
-```
-
-## Requirement hyperlinks
-
-- Hyperlinks SHALL be immutable GitHub (or equivalent forge) permalinks into committed `.sdoc` files.
-- The linked range SHALL cover the requirement UID and STATEMENT.
-- Multiple `Requirement:` lines are permitted when one atomic change completes more than one requirement.
-- Newly introduced root requirements MAY identify their own UIDs as a bootstrap exception in the requirements-creation commit, because a commit cannot contain a permalink based on its own final hash.
-- Implementation commits SHALL always contain immutable permalinks to requirements that already exist in the parent Git tree.
-
-## Administrative commits
-
-Non-product scaffolding may use:
+When the project contains a `reqs/` directory, the line immediately above the tilde line SHALL be `Requirements:` followed by the requirement IDs this commit specifies, implements, or verifies. Separate IDs with commas. IDs only. SHALL NOT list a requirement this commit does not specify, implement, or verify. When `reqs/` exists and this commit completes none, that line SHALL be `Requirements: N/A`. When the project has no `reqs/` directory, omit the line.
 
 ```
-Record the current project status.
+Stop the task timer from firing before its delay elapses. The wake path compared ticks with a signed difference and wrapped early. The delay check now uses unsigned elapsed time.
+Requirements: LLR-SCHED-004
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Prompt: {{prompt}}
+Context: {{brief_description_of_what_this_code_does}}
+Justification: {{justification_of_changes}}
 
-Requirement: None
+Technical details:
+- Model: {{specific_llm_model}}
+- IDE: Cursor {{cursor_version}}
+- Code style: {{language_specific_style_guide}}
+- Dependencies: {{key_dependencies}}
+- Tokens: {{estimated_tokens_used_for_changes}}
 ```
 
-## Forbidden
+The `Requirements:` line in the example is present because that project has `reqs/`. Omit it when `reqs/` is absent.
 
-- Multi-section commit bodies with change lists, technical attribution blocks, or extra explanatory paragraphs.
-- Unversioned, invented, or homepage URLs presented as requirement links.
-- Product, test, verification, or design files under `Requirement: None`.
+## Filled fields
+
+Every field SHALL be filled before the commit. A blank or inapplicable field SHALL be `N/A`. Use `UNKNOWN` or `UNASSESSED` when that is the correct value. SHALL NOT leave a `{{...}}` placeholder in the committed message.
+
+- **Prompt:** the user prompt that produced the change
+- **Context:** what this code does
+- **Justification:** why the change was made
+- **Model:** the model that made the change
+- **IDE:** `Cursor` plus the Cursor version when known. The version SHALL be `N/A` when it is not known
+- **Code style:** the language-specific style guide in use
+- **Dependencies:** the key dependencies touched or required
+- **Tokens:** an integer estimate of tokens used for the changes
+
+## Trailer
+
+The text under the tilde line SHALL be identical in `git/commit-format-iso26262.mdc`. A change to this trailer SHALL be copied into that file.

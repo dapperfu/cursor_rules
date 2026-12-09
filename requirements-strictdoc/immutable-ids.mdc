@@ -54,7 +54,7 @@ When `SSS013` links to `SSS012`, comments SHALL cite `SSS013`:
 /* Verifies: SSS013 */
 ```
 
-The commit message SHALL name `SSS013` (`git/commit-requirement-ids.mdc`, `requirements-strictdoc/commit-requirement-ids.mdc`). `SSS012` remains in the `.sdoc` file and is reached through the link.
+The commit message SHALL name `SSS013` on the `Requirements:` line (`git/commit-format.mdc`). `SSS012` remains in the `.sdoc` file and is reached through the link.
 
 ## Traceability
 

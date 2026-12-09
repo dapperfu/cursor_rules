@@ -240,8 +240,8 @@ Rules are organized into category folders, with each rule file containing a sing
 ├── README.md
 ├── git/
 │   ├── user-config.mdc          # Git user configuration
-│   ├── commit-format.mdc         # Commit message format
-│   ├── commit-requirement-ids.mdc # StrictDoc requirement IDs in commit messages
+│   ├── commit-format.mdc         # Default commit message (three sentences plus trailer)
+│   ├── commit-format-iso26262.mdc # Certification commit message (ISO 26262 boilerplate, same trailer)
 │   ├── push-requirement.mdc      # Push after commit
 │   └── upstream-sync.mdc         # Upstream sync workflow
 ├── makefile/
@@ -286,7 +286,6 @@ Rules are organized into category folders, with each rule file containing a sing
 │   ├── pre-commit-generation.mdc  # Pre-commit HTML generation
 │   ├── html-output.mdc            # HTML output directory structure
 │   ├── practices.mdc              # StrictDoc best practices
-│   ├── commit-requirement-ids.mdc # Requirement IDs in commit messages (pair of git/)
 │   └── immutable-ids.mdc          # Numbered requirements stay unchanged
 ├── regulations/
 │   ├── iec61508.mdc               # IEC 61508 functional safety (SIL 1-4)
