@@ -196,6 +196,7 @@ Not all rules are relevant to every project. Here's guidance on which rule categ
 **Regulated and Safety-Critical Projects:**
 - `regulations/iec61508.mdc` - IEC 61508 functional safety for safety-related E/E/PE software (SIL 1-4)
 - `regulations/iso26262.mdc` - ISO 26262 road vehicle functional safety (ASIL A-D)
+- `regulations/comment-tracability.mdc` - ISO 26262 source-code comment traceability, only when the developer requests ISO 26262 commentation
 - `regulations/ieee1547-2018.mdc` - IEEE 1547-2018 interconnection of distributed energy resources (inverters, plant controllers, DER communications)
 - `regulations/ul9540.mdc` - UL 9540 energy storage system software (BMS, ESS controllers, EMS, power control systems)
 - Combine with `c/` or `c++/` for coding standards, and with `requirements/` or `requirements-strictdoc/` for requirements traceability
@@ -290,6 +291,7 @@ Rules are organized into category folders, with each rule file containing a sing
 │   ├── iec61508.mdc               # IEC 61508 functional safety (SIL 1-4)
 │   ├── ieee1547-2018.mdc          # IEEE 1547-2018 DER interconnection
 │   ├── iso26262.mdc               # ISO 26262 road vehicle functional safety (ASIL A-D)
+│   ├── comment-tracability.mdc    # ISO 26262 source-code comments (on request)
 │   └── ul9540.mdc                 # UL 9540 energy storage systems
 └── workflow.mdc                    # General workflow
 ```
