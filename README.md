@@ -196,7 +196,7 @@ Not all rules are relevant to every project. Here's guidance on which rule categ
 **Regulated and Safety-Critical Projects:**
 - `regulations/iec61508.mdc` - IEC 61508 functional safety for safety-related E/E/PE software (SIL 1-4)
 - `regulations/iso26262.mdc` - ISO 26262 road vehicle functional safety (ASIL A-D)
-- `regulations/comment-tracability.mdc` - ISO 26262 source-code comment traceability, only when the developer requests ISO 26262 commentation
+- `regulations/comment-tracability.mdc` - ISO 26262 source-code comment traceability. Apply only when the developer requests ISO 26262 commentation or ISO 26262 source-code comments. An ISO 26262 project does not turn this rule on by itself. When it applies, each function, safety-relevant block, register definition, and hardware-specific implementation is preceded by a structured comment: purpose, requirements, safety and ASIL, rationale, assumptions, and verification, plus either a document reference or constraints and failure behavior. ASIL values come from approved safety work products. Unknown fields are marked `UNKNOWN`, `UNASSESSED`, or `N/A`. AI prompts, model identifiers, and token counts stay in the commit message.
 - `regulations/ieee1547-2018.mdc` - IEEE 1547-2018 interconnection of distributed energy resources (inverters, plant controllers, DER communications)
 - `regulations/ul9540.mdc` - UL 9540 energy storage system software (BMS, ESS controllers, EMS, power control systems)
 - Combine with `c/` or `c++/` for coding standards, and with `requirements/` or `requirements-strictdoc/` for requirements traceability
@@ -321,6 +321,8 @@ Rules use globs patterns in frontmatter to apply only to relevant files:
 This ensures rules like NumPy documentation requirements only apply to Python files, not MATLAB files.
 
 Regulation rules in `regulations/` do not use globs. They set `globs: []` and `alwaysApply: false`, so the Cursor agent applies one only when the rule's `description` matches the work, for example when a project's safety plan names IEC 61508 or an ASIL. This keeps them out of unregulated projects when the whole repository is installed as a submodule. To always apply a regulation rule in a project known to be regulated, copy or fork the rule and set `alwaysApply: true`.
+
+`regulations/comment-tracability.mdc` is narrower than the other regulation rules. It applies only when the developer requests ISO 26262 commentation or ISO 26262 source-code comments. Identifying the project as ISO 26262, including through `regulations/iso26262.mdc`, does not select it. Until that request, keep the short `/* Implements: ... */` and `/* Verifies: ... */` comments from `regulations/iso26262.mdc`.
 
 ## Requirements Management Tool Selection
 
