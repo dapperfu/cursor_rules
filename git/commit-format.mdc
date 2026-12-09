@@ -1,5 +1,5 @@
 ---
-description: Git commit message format with technical attribution
+description: Git commit message format — one sentence plus requirement permalinks
 globs: []
 alwaysApply: true
 ---
@@ -10,38 +10,36 @@ alwaysApply: true
 
 All git commit messages SHALL follow this format:
 
-1. First line: Brief one-liner summary
-2. Blank line
-3. List of changes (each prefixed with `- `)
-4. Blank line
-5. When the project contains StrictDoc requirements, a `Requirements:` section (see below). Omit this step when the project has no `.sdoc` requirements.
-6. Blank line, only when step 5 is present
-7. Separator line with exactly 5 dashes: `-----`
-8. Technical attribution section
-
-## StrictDoc Requirements Section
-
-Once StrictDoc requirements exist, this section SHALL appear after the change list and before `-----`. It is additional to the technical attribution below. Prompt, context, justification, model, IDE, and token estimate stay as specified.
+1. Exactly one explanatory sentence written at or below an eighth-grade reading level.
+2. Blank line.
+3. One or more `Requirement:` lines with direct hyperlinks, or exactly `Requirement: None` for allowed administrative commits.
 
 ```
-Requirements:
-- Implements SSS012: The software shall open the contactor within 100 ms when DC bus voltage exceeds the trip threshold.
+Prevent tasks from waking before their delay ends.
+
+Requirement: https://github.com/dapperfu/OxideRTOS/blob/<full-commit-sha>/reqs/srs/cap_tasks.sdoc#L120-L138
 ```
 
-The paired rules `git/commit-requirement-ids.mdc` and `requirements-strictdoc/commit-requirement-ids.mdc` define the roles, the `None` case, and how the lines are written.
+## Requirement hyperlinks
 
-## Technical Attribution Format
+- Hyperlinks SHALL be immutable GitHub (or equivalent forge) permalinks into committed `.sdoc` files.
+- The linked range SHALL cover the requirement UID and STATEMENT.
+- Multiple `Requirement:` lines are permitted when one atomic change completes more than one requirement.
+- Newly introduced root requirements MAY identify their own UIDs as a bootstrap exception in the requirements-creation commit, because a commit cannot contain a permalink based on its own final hash.
+- Implementation commits SHALL always contain immutable permalinks to requirements that already exist in the parent Git tree.
+
+## Administrative commits
+
+Non-product scaffolding may use:
 
 ```
-Prompt: {{prompt}}
-Context: {{brief_description_of_what_this_code_does}}
-Justification: {{justification_of_changes}}
+Record the current project status.
 
-Technical details:
-- Model: {{specific_llm_model}}
-- IDE: Cursor {{cursor_version}}
-- Generation method: AI-assisted pair programming
-- Code style: {{language_specific_style_guide}}
-- Dependencies: {{key_dependencies}}
-- Tokens: {{estimated_tokens_used_for_changes}}
+Requirement: None
 ```
+
+## Forbidden
+
+- Multi-section commit bodies with change lists, technical attribution blocks, or extra explanatory paragraphs.
+- Unversioned, invented, or homepage URLs presented as requirement links.
+- Product, test, verification, or design files under `Requirement: None`.

@@ -25,9 +25,9 @@ When 2 or more files are tightly coupled and must change together atomically to 
 - Configuration files and their corresponding code that depends on them
 - Interface definitions and their implementations
 
-### Exception 2: Requirements Documents and Source Code
+### Exception 2: Requirements Documents Precede Source Code
 
-When source code implements a requirement documented in a requirements document (e.g., `.sdoc`, `.req`, requirements markdown files), the requirements document update and the source code changes SHALL be committed together. This ensures direct traceability between requirements and their implementation, linking the requirement to the code or vice versa.
+Requirements document changes (e.g., `.sdoc` files) SHALL be committed separately and before the source, test, or verification commits that implement or verify them. SHALL NOT combine introduction or semantic change of a requirement with the product code that implements it in the same commit. Traceability is preserved by immutable requirement permalinks in the later implementation commit.
 
 ### Exception 2a: TODO Checkoff Traceability
 
