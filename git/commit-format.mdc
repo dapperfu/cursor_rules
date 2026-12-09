@@ -44,7 +44,3 @@ Every field SHALL be filled before the commit. A blank or inapplicable field SHA
 - **Code style:** the language-specific style guide in use
 - **Dependencies:** the key dependencies touched or required
 - **Tokens:** an integer estimate of tokens used for the changes
-
-## Trailer
-
-The text under the tilde line SHALL be identical in `git/commit-format-iso26262.mdc`. A change to this trailer SHALL be copied into that file.
