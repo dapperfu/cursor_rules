@@ -55,7 +55,7 @@ SHALL follow these best practices for StrictDoc requirements management:
 - SHALL add the next numbered requirement when a numbered requirement must change (see `requirements-strictdoc/immutable-ids.mdc`)
 - SHALL link test cases to specific requirements
 - SHALL maintain requirements during refactoring
-- SHALL name each requirement a commit specifies, implements, or verifies in that commit message (see `git/commit-format.mdc` and `git/commit-format-iso26262.mdc`)
+- SHALL name each requirement a commit specifies, implements, or verifies in that commit message (see `git/commit-format.mdc`, `git/commit-format-iso26262.mdc`, and `git/commit-format-do178c.mdc`)
 
 ## Configuration Management
 

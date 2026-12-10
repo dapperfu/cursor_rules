@@ -241,7 +241,8 @@ Rules are organized into category folders, with each rule file containing a sing
 ├── git/
 │   ├── user-config.mdc          # Git user configuration
 │   ├── commit-format.mdc         # Default commit message (three sentences plus trailer)
-│   ├── commit-format-iso26262.mdc # Certification commit message (ISO 26262 boilerplate, same trailer)
+│   ├── commit-format-iso26262.mdc # Certification commit message other than DO-178C (ISO 26262 boilerplate, same trailer)
+│   ├── commit-format-do178c.mdc   # DO-178C commit message (DAL boilerplate, same trailer)
 │   ├── push-requirement.mdc      # Push after commit
 │   └── upstream-sync.mdc         # Upstream sync workflow
 ├── makefile/

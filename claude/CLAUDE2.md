@@ -166,13 +166,13 @@ Single-file commits keep history granular, rollbacks local, reviews focused, and
 
 ## Commit message format
 
-Every git commit message SHALL use the default format unless the project is aiming for certification. A certification project SHALL use the certification format for the text above the tilde line. The trailer under that line SHALL be identical in both formats.
+Every git commit message SHALL use the default format unless the project is aiming for certification. A DO-178C project SHALL use the DO-178C format for the text above the tilde line. Any other certification project SHALL use the certification format for the text above the tilde line. The trailer under that line SHALL be identical in all three formats.
 
-A project is aiming for certification when the user says so, or when a safety plan, Development Interface Agreement, certification plan, or applicable regulation is in play. Applicable regulations include ISO 26262, IEC 61508, UL 9540, IEEE 1547, and any other certification standard the project is pursuing.
+A project is aiming for certification when the user says so, or when a safety plan, Development Interface Agreement, certification plan, or applicable regulation is in play. Applicable regulations for the certification format include ISO 26262, IEC 61508, UL 9540, IEEE 1547, and any other certification standard the project is pursuing, other than DO-178C. A DO-178C project is one the user identifies as such, or one with a PSAC, a DAL, or an airborne software certification plan.
 
-The certification boilerplate SHALL stay as written. On a certification project that is not ISO 26262, fields that do not apply SHALL be `N/A`. SHALL NOT rewrite that boilerplate to name another standard.
+The certification boilerplate SHALL stay as written. On a certification project that is not ISO 26262 and is not DO-178C, fields that do not apply SHALL be `N/A`. SHALL NOT rewrite that boilerplate to name another standard. DO-178C uses `git/commit-format-do178c.mdc` instead.
 
-These formats are `git/commit-format.mdc` and `git/commit-format-iso26262.mdc`. A change to the trailer SHALL be copied into both files.
+These formats are `git/commit-format.mdc`, `git/commit-format-iso26262.mdc`, and `git/commit-format-do178c.mdc`. A change to the trailer SHALL be copied into all three files.
 
 ### Default
 
@@ -200,7 +200,7 @@ The `Requirements:` line in the example is present because that project has `req
 
 ### Certification
 
-Use this message when the project is aiming for certification. It replaces the three sentences. It does not replace the trailer. The `Requirements: <req id>` line immediately above the tilde line follows the same rule as the default format. The boilerplate `Requirements:` block stays. Omit `Requirements: <req id>` when the project has no `reqs/` directory.
+Use this message when the project is aiming for certification other than DO-178C. It replaces the three sentences. It does not replace the trailer. The ISO 26262 boilerplate below SHALL stay as written. On a certification project that is not ISO 26262 and is not DO-178C, fields that do not apply SHALL be `N/A`. SHALL NOT rewrite that boilerplate to name another standard. The `Requirements: <req id>` line immediately above the tilde line follows the same rule as the default format. The boilerplate `Requirements:` block stays. Omit `Requirements: <req id>` when the project has no `reqs/` directory.
 
 ```
 {{subsystem}}: {{concise_description_of_change}}
@@ -320,6 +320,143 @@ Requirements:
 - Implements {{requirement_id}}: {{verbatim_requirement_text}}
 - Verifies {{requirement_id}}: {{verbatim_requirement_text}}
 - Affects {{requirement_id}}: {{verbatim_requirement_text}}
+
+Requirements: <req id>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Prompt: {{prompt}}
+Context: {{brief_description_of_what_this_code_does}}
+Justification: {{justification_of_changes}}
+
+Technical details:
+- Model: {{specific_llm_model}}
+- IDE: Cursor {{cursor_version}}
+- Code style: {{language_specific_style_guide}}
+- Dependencies: {{key_dependencies}}
+- Tokens: {{estimated_tokens_used_for_changes}}
+```
+
+### DO-178C
+
+Use this message when the project is pursuing DO-178C. It replaces the three sentences. It does not replace the trailer. DAL letters are not ASIL letters. DAL A is the most rigorous software level. DAL E is no safety effect. SHALL NOT copy an ASIL letter into the DAL field. The `Requirements: <req id>` line immediately above the tilde line follows the same rule as the default format. Omit `Requirements: <req id>` when the project has no `reqs/` directory.
+
+```
+{{subsystem}}: {{concise_description_of_change}}
+
+DO-178C Software Life Cycle Traceability:
+- Standard: DO-178C (RTCA DO-178C / EUROCAE ED-12C)
+- Applicable objectives: {{applicable_annex_a_objectives_and_sections}}
+- DAL: {{A|B|C|D|E|UNDETERMINED|N/A}}
+- Failure condition: {{catastrophic|hazardous|major|minor|no_safety_effect|undetermined|N/A}}
+- Allocated system requirements: {{allocated_system_requirement_ids}}
+- Failure mitigation: {{failure_mitigation}}
+- Software life cycle process: {{planning|requirements|design|coding|integration|verification|configuration_management|quality_assurance|certification_liaison|N/A}}
+- PSAC reference: {{psac_reference}}
+
+Change Management:
+- Change ID: {{change_request_or_issue_id}}
+- Change type: {{feature|defect|refactor|verification|documentation}}
+- Change impact: {{description_of_change_impact}}
+- Root cause: {{root_cause_if_applicable}}
+- Affected components: {{affected_components}}
+- Affected interfaces: {{affected_interfaces}}
+- Software life cycle data: {{affected_software_life_cycle_data}}
+- Backward compatibility: {{compatibility_assessment}}
+- Regression analysis: {{regression_analysis}}
+
+Safety Impact Analysis:
+- Functional Hazard Assessment: {{fha_reference}}
+- Failure mode analysis: {{fmea_reference}}
+- Fault tree analysis: {{fta_reference}}
+- Common cause analysis: {{cca_reference}}
+- Continued safe flight and landing: {{continued_safe_flight_and_landing_impact}}
+- Failure detection time: {{failure_detection_time_impact}}
+- Timing impact: {{timing_and_wcet_impact}}
+- Memory impact: {{stack_heap_and_static_memory_impact}}
+- Robust partitioning: {{robust_partitioning_assessment}}
+- Safety monitoring: {{safety_monitoring_impact}}
+- Open problem reports: {{open_problem_reports}}
+- New safety concerns: {{identified_safety_concerns}}
+
+Design Traceability:
+- Allocated system requirements: {{allocated_system_requirements_reference}}
+- High-level requirements: {{high_level_requirements_reference}}
+- System architecture: {{system_architecture_reference}}
+- Software architecture: {{software_architecture_reference}}
+- Low-level requirements: {{low_level_requirements_reference}}
+- Hardware/software interface: {{hsi_reference}}
+- Source code: {{affected_files_functions_and_symbols}}
+- Derived requirements: {{derived_requirements}}
+- Design constraints: {{design_constraints}}
+
+Reference Material:
+- Document: {{document_part_number_or_filename}}
+- Revision: {{document_revision}}
+- Publication date: {{document_publication_date}}
+- Section: {{section_number}}
+- Pages: {{page_numbers}}
+- Tables: {{applicable_table_numbers}}
+- Figures: {{applicable_figure_numbers}}
+- Errata: {{applicable_errata_references}}
+
+Software Verification:
+- Verification method: {{review|analysis|test}}
+- Verification status: {{PASS|FAIL|PARTIAL|NOT_RUN|BLOCKED}}
+- Test cases: {{test_case_ids}}
+- Test environment: {{test_environment}}
+- Test configuration: {{test_configuration}}
+- Test commands: {{executed_test_commands}}
+- Test results: {{actual_test_results}}
+- Requirements coverage: {{requirements_coverage}}
+- Statement coverage: {{statement_coverage}}
+- Decision coverage: {{decision_coverage}}
+- MC/DC coverage: {{mcdc_coverage}}
+- Static analysis: {{static_analysis_results}}
+- Dynamic analysis: {{dynamic_analysis_results}}
+- Robustness testing: {{robustness_test_results}}
+- Boundary testing: {{boundary_test_results}}
+- Regression analysis: {{regression_analysis_results}}
+- Low-level testing: {{low_level_test_results}}
+- Software integration testing: {{software_integration_test_results}}
+- Hardware/software integration testing: {{hardware_software_integration_test_results}}
+- Target-computer testing: {{target_computer_test_results}}
+- Normal-range testing: {{normal_range_test_results}}
+- Verification evidence: {{evidence_paths_or_artifact_ids}}
+- Outstanding verification: {{outstanding_verification}}
+
+Configuration Management:
+- Baseline: {{parent_commit_sha_or_software_configuration_index}}
+- Configuration items: {{modified_configuration_items}}
+- Target architecture: {{target_architecture}}
+- Target computer: {{target_computer_and_revision}}
+- Compiler: {{compiler_name_and_version}}
+- Compiler flags: {{relevant_compiler_flags}}
+- Build configuration: {{build_configuration}}
+- Dependency revisions: {{dependency_versions_or_commit_shas}}
+- Generated artifacts: {{generated_artifacts}}
+- Reproducibility: {{reproduction_instructions}}
+
+Tool Qualification:
+- Tool qualification reference: {{qualification_reference}}
+- Tool criteria: {{1|2|3|UNASSESSED|N/A}}
+- Software level used for qualification: {{A|B|C|D|UNDETERMINED|N/A}}
+- Tool qualification level: {{TQL-1|TQL-2|TQL-3|TQL-4|TQL-5|UNASSESSED|N/A}}
+- Tool qualification status: {{qualification_status}}
+- Tool error mitigation: {{independent_verification_methods}}
+
+Confirmation and Review:
+- Author: {{author}}
+- Reviewer: {{reviewer}}
+- Independent reviewer: {{independent_reviewer}}
+- Review status: {{APPROVED|PENDING|REJECTED|N/A}}
+- Review evidence: {{review_evidence_reference}}
+- Deviations: {{documented_deviations}}
+- Open problem reports: {{remaining_open_problem_reports}}
+- Certification liaison: {{certification_liaison_status}}
+
+Requirements:
+- Satisfies {{requirement_id}}: {{verbatim_requirement_text}}
+- Verifies {{requirement_id}}: {{verbatim_requirement_text}}
+- Derived {{requirement_id}}: {{verbatim_requirement_text}}
 
 Requirements: <req id>
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -58,5 +58,6 @@ The exceptions ensure:
 This rule is referenced by:
 - `git/commit-requirement.mdc` - general commit requirements
 - `git/commit-format.mdc` - requirement IDs on the `Requirements:` line when the project has `reqs/`
-- `git/commit-format-iso26262.mdc` - the same `Requirements:` line on a certification commit
+- `git/commit-format-iso26262.mdc` - the same `Requirements:` line on a certification commit other than DO-178C
+- `git/commit-format-do178c.mdc` - the same `Requirements:` line on a DO-178C commit
 - `plan.md` - plan execution and TODO checkoff commit requirements

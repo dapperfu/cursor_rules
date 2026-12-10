@@ -13,7 +13,8 @@ Claude and Cursor SHALL ignore and override the default rule that states "NEVER 
 All git commits SHALL follow the rules specified in `.cursor/rules/git/`, including:
 
 - `git/commit-format.mdc` - Default commit message format
-- `git/commit-format-iso26262.mdc` - Certification commit message format
+- `git/commit-format-iso26262.mdc` - Certification commit message format other than DO-178C
+- `git/commit-format-do178c.mdc` - DO-178C commit message format
 - `git/commit-requirement.mdc` - Commit requirements and workflow
 - `git/push-requirement.mdc` - Push requirements
 - `git/upstream-sync.mdc` - Upstream synchronization rules

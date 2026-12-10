@@ -45,7 +45,7 @@ When adding requirements, SHALL follow this process:
 
 - SHALL use StrictDoc's requirement linking syntax
 - SHALL reference the latest requirement ID in code comments (see `requirements-strictdoc/immutable-ids.mdc`)
-- SHALL name those same requirement IDs in the commit message (see `git/commit-format.mdc` and `git/commit-format-iso26262.mdc`)
+- SHALL name those same requirement IDs in the commit message (see `git/commit-format.mdc`, `git/commit-format-iso26262.mdc`, and `git/commit-format-do178c.mdc`)
 - SHALL maintain traceability between documents
 - SHALL link test descriptions to specific requirements
 

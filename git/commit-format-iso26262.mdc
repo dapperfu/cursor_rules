@@ -1,5 +1,5 @@
 ---
-description: Certification git commit message. Use instead of the three-sentence body in git/commit-format.mdc when the project is aiming for certification (the user says so, or a safety plan, DIA, certification plan, or regulation such as ISO 26262, IEC 61508, UL 9540, or IEEE 1547 applies). The trailer matches git/commit-format.mdc.
+description: Certification git commit message. Use instead of the three-sentence body in git/commit-format.mdc when the project is aiming for certification other than DO-178C (the user says so, or a safety plan, DIA, certification plan, or regulation such as ISO 26262, IEC 61508, UL 9540, or IEEE 1547 applies). DO-178C projects use git/commit-format-do178c.mdc. The trailer matches git/commit-format.mdc.
 globs: []
 alwaysApply: false
 ---
@@ -8,9 +8,9 @@ alwaysApply: false
 
 ## Requirement
 
-When the project is aiming for certification, every git commit message SHALL use this format instead of the three-sentence body in `git/commit-format.mdc`. The trailer under the tilde line SHALL be identical to the trailer in `git/commit-format.mdc`. A change to this trailer SHALL be copied into that file.
+When the project is aiming for certification other than DO-178C, every git commit message SHALL use this format instead of the three-sentence body in `git/commit-format.mdc`. A DO-178C project SHALL use `git/commit-format-do178c.mdc`. The trailer under the tilde line SHALL be identical to the trailer in `git/commit-format.mdc`. A change to this trailer SHALL be copied into `git/commit-format.mdc` and `git/commit-format-do178c.mdc`.
 
-A project is aiming for certification when the user says so, or when a safety plan, Development Interface Agreement, certification plan, or applicable regulation is in play. Applicable regulations include ISO 26262, IEC 61508, UL 9540, IEEE 1547, and any other certification standard the project is pursuing.
+A project is aiming for certification when the user says so, or when a safety plan, Development Interface Agreement, certification plan, or applicable regulation is in play. Applicable regulations for this template include ISO 26262, IEC 61508, UL 9540, IEEE 1547, and any other certification standard the project is pursuing, other than DO-178C.
 
 The boilerplate below SHALL stay as written, from the subsystem line through the Implements, Verifies, and Affects block. On a certification project that is not ISO 26262, fields that do not apply SHALL be `N/A`. SHALL NOT rewrite the boilerplate to name another standard.
 
@@ -18,7 +18,7 @@ When the project contains a `reqs/` directory, the line immediately above the ti
 
 Every field SHALL be filled before the commit. A blank or inapplicable field SHALL be `N/A`, or the enumerated value that field already offers, such as `UNASSESSED`. SHALL NOT leave a `{{...}}` placeholder in the committed message.
 
-All certification git commit messages SHALL follow this format:
+Certification git commit messages other than DO-178C SHALL follow this format:
 
 ```
 {{subsystem}}: {{concise_description_of_change}}

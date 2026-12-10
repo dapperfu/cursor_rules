@@ -27,7 +27,7 @@
 ## Critical Patterns & Conventions
 
 ### Commit Message Format
-Commits use the default format unless the project is aiming for certification. The text under the tilde line is the same in both formats. Fill every field. A blank or inapplicable field is `N/A`. When the project has a `reqs/` directory, put `Requirements: <req id>` on the line immediately above the tilde line.
+Commits use the default format unless the project is aiming for certification. The text under the tilde line is the same in the default, DO-178C, and other certification formats. Fill every field. A blank or inapplicable field is `N/A`. When the project has a `reqs/` directory, put `Requirements: <req id>` on the line immediately above the tilde line.
 ```
 Stop the task timer from firing before its delay elapses. The wake path compared ticks with a signed difference and wrapped early. The delay check now uses unsigned elapsed time.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -43,7 +43,7 @@ Technical details:
 - Tokens: {{estimated_tokens_used_for_changes}}
 ```
 
-See `git/commit-format.mdc` for the default. See `git/commit-format-iso26262.mdc` when the project is aiming for certification.
+See `git/commit-format.mdc` for the default. See `git/commit-format-do178c.mdc` when the project is pursuing DO-178C. See `git/commit-format-iso26262.mdc` for any other certification.
 
 ### Rule File Creation Guidelines
 When adding new rules:
