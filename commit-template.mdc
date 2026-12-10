@@ -8,7 +8,7 @@ alwaysApply: true
 
 ## Requirement
 
-Every git commit message SHALL use this format unless the project is aiming for certification. A DO-178C project SHALL use `git/commit-format-do178c.mdc` for the text above the tilde line. Any other certification project SHALL use `git/commit-format-iso26262.mdc` for the text above the tilde line. The trailer under that line SHALL stay the trailer in this rule. A change to this trailer SHALL be copied into `git/commit-format-iso26262.mdc` and `git/commit-format-do178c.mdc`.
+Every git commit message SHALL use this format unless the project is aiming for certification
 
 The text above the tilde line SHALL be at most three sentences, in plain engineering terms, stating what this atomic commit did. SHALL NOT use a bullet list, a changelog, or a second prose section.
 
@@ -18,7 +18,7 @@ When the project contains a `reqs/` directory, the line immediately above the ti
 Stop the task timer from firing before its delay elapses. The wake path compared ticks with a signed difference and wrapped early. The delay check now uses unsigned elapsed time.
 Requirements: LLR-SCHED-004
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Prompt: {{prompt}}
+Prompt: {{verbatim prompt}}
 Context: {{brief_description_of_what_this_code_does}}
 Justification: {{justification_of_changes}}
 
@@ -36,7 +36,7 @@ The `Requirements:` line in the example is present because that project has `req
 
 Every field SHALL be filled before the commit. A blank or inapplicable field SHALL be `N/A`. Use `UNKNOWN` or `UNASSESSED` when that is the correct value. SHALL NOT leave a `{{...}}` placeholder in the committed message.
 
-- **Prompt:** the user prompt that produced the change
+- **Prompt:** the verbatim user prompt that produced the change
 - **Context:** what this code does
 - **Justification:** why the change was made
 - **Model:** the model that made the change

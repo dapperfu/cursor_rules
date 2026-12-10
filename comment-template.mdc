@@ -1,0 +1,89 @@
+---
+description: Source comment template for C, C++, Python, and Rust. Use this block when a comment is warranted. It records why the code exists.
+globs: ["**/*.c", "**/*.h", "**/*.cc", "**/*.hh", "**/*.cpp", "**/*.hpp", "**/*.cxx", "**/*.hxx", "**/*.py", "**/*.rs"]
+alwaysApply: false
+---
+
+# Source Comment Template
+
+## Requirement
+
+Use this template when a comment is warranted in C, C++, Python, or Rust. A comment is warranted when the reason for the code is not obvious from the code itself. Do not put this block on every function, and do not restate what the code already says.
+
+The comment body is the plain text below, written in that language's comment syntax. Reproduce the lines that apply: same labels, same order, same `Label: value` spelling. Only the language's comment delimiters are added. Skip a field that does not apply. Do not fill a skipped field with `N/A`.
+
+## Comment block
+
+```text
+Purpose: {{why_this_exists}}
+Rationale: {{why_this_approach}}
+Assumptions: {{what_this_relies_on}}
+Constraints: {{limits_that_shaped_this}}
+```
+
+## C
+
+One `/* */` block SHALL immediately precede the function or the block it explains. Each field line SHALL use a ` * ` leader. `//` SHALL NOT be used for this record.
+
+```c
+/*
+ * Purpose: Retry the upload once after a dropped connection.
+ * Rationale: The storage API closes idle sockets, and a second attempt usually succeeds.
+ * Assumptions: The upload is idempotent.
+ * Constraints: Only one retry, and only on connection reset.
+ */
+void upload_with_retry(void)
+{
+    /* Implementation */
+}
+```
+
+## C++
+
+One `/* */` block SHALL immediately precede the declaration or block it explains, so the record stays one comment. Each field line SHALL use a ` * ` leader. `//` SHALL NOT be used for this record.
+
+```cpp
+/*
+ * Purpose: Retry the upload once after a dropped connection.
+ * Rationale: The storage API closes idle sockets, and a second attempt usually succeeds.
+ * Assumptions: The upload is idempotent.
+ * Constraints: Only one retry, and only on connection reset.
+ */
+void Uploader::upload_with_retry()
+{
+    /* Implementation */
+}
+```
+
+## Python
+
+Python has no block comment, and a docstring is not this record. The record SHALL be consecutive `#` lines, one field per line, with no blank line inside the record, immediately above the function, class, or block it explains.
+
+```python
+# Purpose: Retry the upload once after a dropped connection.
+# Rationale: The storage API closes idle sockets, and a second attempt usually succeeds.
+# Assumptions: The upload is idempotent.
+# Constraints: Only one retry, and only on connection reset.
+def upload_with_retry() -> None:
+    pass
+```
+
+## Rust
+
+For items (`fn`, `struct`, `enum`, `const`, `static`, `mod`, `trait`, `impl`), the record SHALL be a contiguous `///` doc comment, one field per line, with no blank line before the item. `//!` SHALL be used only when the record documents the enclosing module. For a block that is not an item, one `/* */` block SHALL immediately precede it, because `///` would document the next item instead.
+
+```rust
+/// Purpose: Retry the upload once after a dropped connection.
+/// Rationale: The storage API closes idle sockets, and a second attempt usually succeeds.
+/// Assumptions: The upload is idempotent.
+/// Constraints: Only one retry, and only on connection reset.
+fn upload_with_retry() {
+    // Implementation
+}
+```
+
+## Mandatory Rules
+
+- Comments SHALL explain why the code exists, not simply restate what the code does.
+- Field labels and order SHALL match the comment block above.
+- Prompts, model names, and token counts SHALL stay in the commit message (`commit-template.mdc`), not in source comments.
