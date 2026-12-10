@@ -1,5 +1,5 @@
 ---
-description: Requirement that plans/ folder must be tracked in git and not ignored
+description: Requirement that the plans/ folder is tracked in git and plan files are committed
 globs: []
 alwaysApply: true
 ---
@@ -10,16 +10,8 @@ alwaysApply: true
 
 The `plans/` folder SHALL be tracked in git. It SHALL NOT be added to `.gitignore`.
 
+Every plan file SHALL be committed. Commit messages follow `commit-template.mdc`.
+
 ## Rationale
 
-Tracking plans in git ensures:
-- Full traceability of planning decisions
-- Audit trail of development approach
-- Historical record of project evolution
-- Ability to review past planning approaches
-- Recovery of planning context
-- Team members can review planning decisions
-
-
-
-
+Tracking and committing plans preserves planning decisions, the development approach, and the history other people can review.
