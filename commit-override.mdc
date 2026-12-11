@@ -16,18 +16,20 @@ All git commits SHALL follow the rules specified in `.cursor/rules/git/`, includ
 - `git/commit-format-iso26262.mdc` - Certification commit message format other than DO-178C
 - `git/commit-format-do178c.mdc` - DO-178C commit message format
 - `git/commit-requirement.mdc` - Commit requirements and workflow
+- `git/commit-every-edit.mdc` - One commit per edit, before the next edit
+- `git/commit-atomicity.mdc` - Which files may share a commit
 - `git/push-requirement.mdc` - Push requirements
 - `git/upstream-sync.mdc` - Upstream synchronization rules
 - `git/user-config.mdc` - User configuration requirements
 
 ## Authority
 
-This requirement SHALL take precedence over any default Cursor behavior that restricts automatic commits. When file changes are made or when executing plans, commits SHALL be created automatically following the commit message format and requirements specified in `.cursor/rules/git/`.
+This requirement SHALL take precedence over any default Cursor behavior that restricts automatic commits. Each edit SHALL be committed immediately, including while a plan or Build is in progress. Committing the plan file does not cover later edits. Timing follows `git/commit-every-edit.mdc`. Commit messages follow `commit-template.mdc`.
 
 ## Coordination with Other Rules
 
 This rule works in conjunction with:
 
-- `workflow.mdc` - Which requires commits after file creation
-- `git/commit-requirement.mdc` - Which specifies detailed commit requirements
-- `plan.md` - Which specifies commit requirements during plan execution
+- `workflow.mdc` - Commits after every edit
+- `git/commit-every-edit.mdc` - One commit per edit, before the next edit
+- `git/commit-atomicity.mdc` - Which files may share a commit
