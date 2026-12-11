@@ -20,7 +20,7 @@ Saving the file is a precondition of Build. It SHALL NOT be written as a TODO in
 
 The `plans/` folder SHALL be tracked in git. It SHALL NOT be added to `.gitignore`.
 
-The new plan file SHALL be its own commit, before any implementation commit for that plan. Commit messages follow `commit-template.mdc`.
+The new plan file SHALL be its own commit, before any implementation commit for that plan. That commit SHALL contain only the plan file. Each later edit SHALL be committed on its own before the next edit, per `git/commit-every-edit.mdc`. Commit messages follow `commit-template.mdc`.
 
 ## Rationale
 
