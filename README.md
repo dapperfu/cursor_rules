@@ -37,6 +37,9 @@ cursor-rules
 # Run in a specific directory
 cursor-rules /path/to/your/project
 
+# Check out a branch of the rules submodule in the current project
+cursor-rules author
+
 # Update the script itself to the latest version
 cursor-rules update
 ```
