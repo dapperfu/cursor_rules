@@ -37,6 +37,8 @@ Checking off a TODO in a CURSOR plan file follows `plans/plans-execution.mdc`.
 
 When implementing a feature that requires changes across multiple files that must be kept in sync (e.g., API changes requiring both client and server updates, or database schema changes requiring both migration and model updates), these files SHALL be committed together if they cannot be independently built or tested.
 
+A plan, a Build, a prompt, or a TODO list SHALL NOT be treated as this exception. Files share a commit only when they cannot be built or tested independently. Every other edit is committed on its own before the next edit, per `git/commit-every-edit.mdc`.
+
 ## Rationale
 
 Atomic commits on single files provide:
@@ -54,4 +56,5 @@ The exceptions ensure:
 ## Integration
 
 This rule is referenced by:
-- `plans/plans-execution.mdc` - TODO checkoffs and when to commit during plan execution
+- `git/commit-every-edit.mdc` - when each edit is committed
+- `plans/plans-execution.mdc` - TODO checkoffs during plan execution
