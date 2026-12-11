@@ -31,7 +31,7 @@ Requirements document changes (e.g., `.sdoc` files) SHALL be committed separatel
 
 ### Exception 2a: TODO Checkoff Traceability
 
-Checking off a TODO in a CURSOR plan file follows `plans/plans-todo-commits.mdc`.
+Checking off a TODO in a CURSOR plan file follows `plans/plans-execution.mdc`.
 
 ### Exception 3: Atomic Feature Implementation
 
@@ -54,5 +54,4 @@ The exceptions ensure:
 ## Integration
 
 This rule is referenced by:
-- `plans/plans-commit-execution.mdc` - when to commit during plan execution
-- `plans/plans-todo-commits.mdc` - TODO checkoff commits
+- `plans/plans-execution.mdc` - TODO checkoffs and when to commit during plan execution
