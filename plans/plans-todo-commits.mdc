@@ -12,7 +12,7 @@ TODO checkoffs in CURSOR plan files SHALL be committed together with the file ch
 
 When files are committed together under Exception 1 in `git/commit-atomicity.mdc`, the TODO checkoff SHALL be in that same commit when those files complete the TODO. When the checkoff completes a different TODO, it SHALL be a separate commit.
 
-Marking the TODO complete is `plans/plans-todo-updates.mdc`. When to commit during execution is `plans/plans-commit-execution.mdc`.
+Marking the TODO complete is `plans/plans-todo-updates.mdc`. When to commit is `git/commit-every-edit.mdc`.
 
 ## Rationale
 
