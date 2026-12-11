@@ -1,5 +1,5 @@
 ---
-description: Requirement for a git commit after each created file and after each prompt while executing a CURSOR plan
+description: Requirement that each edit during CURSOR plan execution is committed before the next edit
 globs: []
 alwaysApply: true
 ---
@@ -8,13 +8,12 @@ alwaysApply: true
 
 ## Requirement
 
-When executing a CURSOR plan:
+When executing a CURSOR plan, each edit SHALL be committed before the next edit. The requirement is `git/commit-every-edit.mdc`.
 
-1. **After every created file**: There SHALL be a git commit after every created file.
-2. **After each prompt**: There SHALL be a git commit after each prompt that made changes.
+Committing the plan file does not cover later edits. Creating a file, finishing a prompt, or finishing the plan SHALL NOT stand in for the per-edit commits.
 
 Which files belong in one commit follows `git/commit-atomicity.mdc`. Checking off a TODO follows `plans/plans-todo-commits.mdc`. Commit message text follows `commit-template.mdc`.
 
 ## Rationale
 
-A commit after each created file and after each prompt records token use for that step and keeps plan execution history granular enough to roll back one step.
+A prompt or a plan is a series of edits. Each edit needs its own commit so the work is not stored as one batch after the plan file.
